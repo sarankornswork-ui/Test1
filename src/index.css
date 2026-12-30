@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Aaux Pro Thai Wide", "IBM Plex Sans Thai", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Aaux Pro Thai Wide", "IBM Plex Sans Thai", "Anuphan", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-nolan-navy: #1b2a6b;
+  --color-nolan-navy-dark: #0f1738;
+  --color-nolan-blue: #0066ff;
+  --color-nolan-blue-hover: #0052cc;
+  --color-nolan-input: #e0e0e0;
+}
+
+@layer base {
+  :root {
+    --nolan-bg: #1b2a6b;
+    --nolan-sheet: #ffffff;
+    --nolan-card: #ffffff;
+    --nolan-ink: #1b2a6b;
+    --nolan-ink-body: #111827;
+    --nolan-ink-muted: #555555;
+    --nolan-input-bg: #e0e0e0;
+    --nolan-divider: #0066ff;
+    --nolan-hairline: #e5e7eb;
+    --nolan-blue: #0066ff;
+  }
+
+  html.dark {
+    --nolan-bg: #0c1229;
+    --nolan-sheet: #131c3d;
+    --nolan-card: #18234a;
+    --nolan-ink: #f8fafc;
+    --nolan-ink-body: #f1f5f9;
+    --nolan-ink-muted: #94a3b8;
+    --nolan-input-bg: #24305c;
+    --nolan-divider: #2575ff;
+    --nolan-hairline: #283566;
+    --nolan-blue: #2575ff;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--nolan-bg);
+    color: var(--nolan-ink-body);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    line-height: 1.4;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--nolan-blue);
+    outline-offset: 2px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
